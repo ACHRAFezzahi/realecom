@@ -27,6 +27,13 @@ const products = [
     category: "third",
     price: 100,
     image: "toni4.webp"
+  },
+  {
+    id: 5,
+    name: "Toni Kroos Away Long Sleeve Jersey 2026/27",
+    category: "away",
+    price: 100,
+    image: "toni5.jpg"
   }
 ];
 
@@ -80,6 +87,15 @@ const translations = {
     sizeLabel: "Choose size for",
     addToBag: "ADD TO BAG",
     selectSizeAlert: "Please select a jersey size first!",
+    customizeOption: "Add Your Name & Number + €15.00",
+    yourName: "Your Name",
+    yourNumber: "Your Number",
+    namePlaceholder: "HAKIM",
+    numberPlaceholder: "10",
+    nameRequired: "Please enter a name.",
+    numberInvalid: "Enter a whole number from 0 to 99.",
+    cartName: "Name",
+    cartNumber: "Number",
     quantity: "Quantity",
     remove: "REMOVE",
     emptyBagAlert: "Your shopping bag is empty!",
@@ -138,6 +154,15 @@ const translations = {
     sizeLabel: "اختر المقاس لـ",
     addToBag: "أضف إلى الحقيبة",
     selectSizeAlert: "يرجى اختيار مقاس القميص أولاً!",
+    customizeOption: "أضف اسمك ورقمك + €15.00",
+    yourName: "اسمك",
+    yourNumber: "رقمك",
+    namePlaceholder: "HAKIM",
+    numberPlaceholder: "10",
+    nameRequired: "يرجى إدخال الاسم.",
+    numberInvalid: "أدخل رقماً صحيحاً من 0 إلى 99.",
+    cartName: "الاسم",
+    cartNumber: "الرقم",
     quantity: "الكمية",
     remove: "إزالة",
     emptyBagAlert: "حقيبة التسوق فارغة!",
@@ -149,18 +174,22 @@ const translations = {
   }
 };
 
+const personalizationFee = 15;
+
 const localizedProductNames = {
   en: {
     1: "Toni Kroos Home Jersey 2026/27",
     2: "Home Jersey 2026/27",
     3: "Away Jersey 2026/27",
-    4: "Third Jersey 2026/27"
+    4: "Third Jersey 2026/27",
+    5: "Toni Kroos Away Long Sleeve Jersey 2026/27"
   },
   ar: {
     1: "قميص توني كروس الأساسي 2026/27",
     2: "القميص الأساسي 2026/27",
     3: "القميص الاحتياطي 2026/27",
-    4: "القميص الثالث 2026/27"
+    4: "القميص الثالث 2026/27",
+    5: "قميص توني كروس الاحتياطي طويل الأكمام 2026/27"
   }
 };
 
@@ -246,6 +275,66 @@ function displayProducts(category = currentCategory) {
     price.className = "product-price";
     price.textContent = `€${product.price.toFixed(2)}`;
 
+    const customizeLabel = document.createElement("label");
+    customizeLabel.className = "customize-option";
+
+    const customizeCheckbox = document.createElement("input");
+    customizeCheckbox.type = "checkbox";
+
+    const customizeText = document.createElement("span");
+    customizeText.textContent = translations[currentLanguage].customizeOption;
+    customizeLabel.append(customizeCheckbox, customizeText);
+
+    const customizationFields = document.createElement("div");
+    customizationFields.className = "customization-fields";
+    customizationFields.hidden = true;
+
+    const nameLabel = document.createElement("label");
+    nameLabel.textContent = translations[currentLanguage].yourName;
+    const nameInput = document.createElement("input");
+    nameInput.type = "text";
+    nameInput.maxLength = 12;
+    nameInput.placeholder = translations[currentLanguage].namePlaceholder;
+    nameInput.autocomplete = "off";
+    nameLabel.appendChild(nameInput);
+
+    const numberLabel = document.createElement("label");
+    numberLabel.textContent = translations[currentLanguage].yourNumber;
+    const numberInput = document.createElement("input");
+    numberInput.type = "number";
+    numberInput.min = "0";
+    numberInput.max = "99";
+    numberInput.step = "1";
+    numberInput.placeholder = translations[currentLanguage].numberPlaceholder;
+    numberLabel.appendChild(numberInput);
+
+    customizationFields.append(nameLabel, numberLabel);
+
+    const preview = document.createElement("div");
+    preview.className = "jersey-preview";
+    preview.hidden = true;
+    preview.setAttribute("aria-hidden", "true");
+
+    const previewName = document.createElement("span");
+    previewName.className = "jersey-custom-name";
+    const previewNumber = document.createElement("span");
+    previewNumber.className = "jersey-custom-number";
+    preview.append(previewName, previewNumber);
+    image.appendChild(preview);
+
+    const updateCustomizationPreview = () => {
+      customizationFields.hidden = !customizeCheckbox.checked;
+      preview.hidden = !customizeCheckbox.checked ||
+        (!nameInput.value.trim() && !numberInput.value);
+      previewName.textContent = nameInput.value.trim().toLocaleUpperCase();
+      previewNumber.textContent = numberInput.value;
+      price.textContent = `€${(product.price + (customizeCheckbox.checked ? personalizationFee : 0)).toFixed(2)}`;
+    };
+
+    customizeCheckbox.addEventListener("change", updateCustomizationPreview);
+    nameInput.addEventListener("input", updateCustomizationPreview);
+    numberInput.addEventListener("input", updateCustomizationPreview);
+
     const size = document.createElement("select");
     size.setAttribute("aria-label", `${translations[currentLanguage].sizeLabel} ${getProductName(product)}`);
 
@@ -266,18 +355,47 @@ function displayProducts(category = currentCategory) {
         return;
       }
 
-      addToCart(product, size.value);
+      let customization = null;
+      if (customizeCheckbox.checked) {
+        nameInput.setCustomValidity(
+          nameInput.value.trim() ? "" : translations[currentLanguage].nameRequired
+        );
+        if (!nameInput.reportValidity()) {
+          return;
+        }
+
+        const number = numberInput.valueAsNumber;
+        const validNumber = Number.isInteger(number) && number >= 0 && number <= 99;
+        numberInput.setCustomValidity(
+          validNumber ? "" : translations[currentLanguage].numberInvalid
+        );
+        if (!numberInput.reportValidity()) {
+          return;
+        }
+
+        customization = {
+          name: nameInput.value.trim().toLocaleUpperCase(),
+          number
+        };
+      }
+
+      addToCart(product, size.value, customization);
     });
 
-    info.append(label, name, price, size, button);
+    info.append(label, name, price, customizeLabel, customizationFields, size, button);
     card.append(image, info);
     productsContainer.appendChild(card);
   });
 }
 
-function addToCart(product, size) {
+function addToCart(product, size, customization) {
+  const customizationName = customization ? customization.name : null;
+  const customizationNumber = customization ? customization.number : null;
   const existing = cart.find(
-    item => item.id === product.id && item.size === size
+    item => item.id === product.id &&
+      item.size === size &&
+      (item.customizationName || null) === customizationName &&
+      (item.customizationNumber ?? null) === customizationNumber
   );
 
   if (existing) {
@@ -286,6 +404,8 @@ function addToCart(product, size) {
     cart.push({
       ...product,
       size,
+      customizationName,
+      customizationNumber,
       quantity: 1
     });
   }
@@ -304,7 +424,8 @@ function updateCart() {
   let count = 0;
 
   cart.forEach((item, index) => {
-    total += item.price * item.quantity;
+    const unitPrice = item.price + (item.customizationName ? personalizationFee : 0);
+    total += unitPrice * item.quantity;
     count += item.quantity;
 
     const row = document.createElement("div");
@@ -313,7 +434,9 @@ function updateCart() {
     const details = document.createElement("div");
 
     const title = document.createElement("strong");
-    title.textContent = getProductName(item);
+    title.textContent = item.customizationName
+      ? `${getProductName(item)} - ${translations[currentLanguage].cartName}: ${item.customizationName}, ${translations[currentLanguage].cartNumber}: ${item.customizationNumber}`
+      : getProductName(item);
 
     const description = document.createElement("p");
     description.textContent = currentLanguage === "ar"
@@ -322,7 +445,7 @@ function updateCart() {
 
     const amount = document.createElement("p");
     amount.textContent =
-      `€${(item.price * item.quantity).toFixed(2)}`;
+      `€${(unitPrice * item.quantity).toFixed(2)}`;
 
     details.append(title, description, amount);
 

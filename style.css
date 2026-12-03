@@ -433,6 +433,86 @@ nav a:hover {
   margin-bottom: 15px;
 }
 
+.customize-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 8px 0 12px;
+  font-size: 11px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.customize-option input {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  margin: 1px 0 0;
+  accent-color: var(--navy);
+}
+
+.customization-fields {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.customization-fields[hidden],
+.jersey-preview[hidden] {
+  display: none;
+}
+
+.customization-fields label {
+  display: grid;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.customization-fields input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #111;
+  background: #fff;
+  color: #111;
+  font: inherit;
+}
+
+.jersey-preview {
+  position: absolute;
+  z-index: 2;
+  top: 34%;
+  left: 50%;
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  transform: translateX(-50%);
+  color: #fff;
+  text-align: center;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+  pointer-events: none;
+}
+
+.jersey-custom-name {
+  max-width: 90%;
+  overflow: hidden;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-overflow: ellipsis;
+}
+
+.jersey-custom-number {
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.product-card:hover .jersey-preview {
+  transform: translateX(-50%) scale(1.04);
+}
+
 .product-info select {
   width: 100%;
   padding: 12px;
