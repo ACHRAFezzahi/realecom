@@ -1,0 +1,403 @@
+
+const products = [
+  {
+    id: 1,
+    name: "Toni Kroos Home Jersey 2026/27",
+    category: "home",
+    price: 100,
+    image: "toni1.webp"
+  },
+  {
+    id: 2,
+    name: "Home Jersey 2026/27",
+    category: "home",
+    price: 100,
+    image: "toni2.webp"
+  },
+  {
+    id: 3,
+    name: "Away Jersey 2026/27",
+    category: "away",
+    price: 100,
+    image: "toni3.webp"
+  },
+  {
+    id: 4,
+    name: "Third Jersey 2026/27",
+    category: "third",
+    price: 100,
+    image: "toni4.webp"
+  }
+];
+
+const translations = {
+  en: {
+    pageTitle: "Madridista Store | Real Madrid Jerseys",
+    announcement: "THE 2026/27 COLLECTION IS HERE — HALA MADRID!",
+    navHome: "Home",
+    navJerseys: "Jerseys",
+    navStory: "Our Story",
+    bag: "BAG",
+    openBag: "Open shopping bag",
+    heroEyebrow: "2026 / 2027 COLLECTION",
+    heroTitleTop: "WEAR THE",
+    heroTitleBottom: "ROYAL WHITE.",
+    heroDescription: "More than a jersey. A legacy worn with pride.",
+    exploreCollection: "EXPLORE COLLECTION →",
+    storyEyebrow: "THE HOME OF MADRIDISTAS",
+    storyTitle: "ONE CLUB. ONE PASSION.",
+    storyDescription: "Celebrate the spirit of Real Madrid with the latest 2026/27 football jersey collection.",
+    toniEdition: "TONI KROOS EDITION",
+    homeJersey: "HOME JERSEY 2026/27",
+    awayJersey: "AWAY JERSEY 2026/27",
+    thirdJersey: "THIRD JERSEY 2026/27",
+    awayPlayerJersey: "AWAY JERSEY — PLAYER EDITION",
+    toniHomeAlt: "Toni Kroos Real Madrid 2026/27 home jersey",
+    toniAwayAlt: "Toni Kroos Real Madrid 2026/27 away jersey",
+    toniThirdAlt: "Toni Kroos Real Madrid 2026/27 third jersey",
+    toniAwayEditionAlt: "Toni Kroos Real Madrid 2026/27 away player edition jersey",
+    newSeason: "THE NEW SEASON",
+    shopCollection: "SHOP THE COLLECTION",
+    valverdeJerseys: "VALVERDE JERSEYS →",
+    filterAll: "ALL",
+    filterHome: "HOME",
+    filterAway: "AWAY",
+    filterThird: "THIRD",
+    bannerEyebrow: "PURE MADRIDISTA SPIRIT",
+    bannerTitleTop: "HISTORY IS",
+    bannerTitleBottom: "NEVER FINISHED.",
+    findJersey: "FIND YOUR JERSEY →",
+    disclaimer: "Independent fan-store concept. Not affiliated with Real Madrid CF or adidas.",
+    copyright: "© 2026 Madridista Store. All rights reserved.",
+    yourBag: "YOUR BAG",
+    total: "Total",
+    checkout: "CONTINUE TO CHECKOUT",
+    demoCheckout: "Demo checkout — no payment is processed.",
+    closeBag: "Close bag",
+    switchLanguage: "Switch to Arabic",
+    languageButton: "العربية",
+    selectSize: "Select Size",
+    sizeLabel: "Choose size for",
+    addToBag: "ADD TO BAG",
+    selectSizeAlert: "Please select a jersey size first!",
+    quantity: "Quantity",
+    remove: "REMOVE",
+    emptyBagAlert: "Your shopping bag is empty!",
+    checkoutAlert: "Demo store: connect a payment provider to enable checkout.",
+    categoryHome: "HOME COLLECTION",
+    categoryAway: "AWAY COLLECTION",
+    categoryThird: "THIRD COLLECTION",
+    missingImageAlt: "Add an authorized product photograph"
+  },
+  ar: {
+    pageTitle: "متجر مدريدستا | قمصان ريال مدريد",
+    announcement: "تشكيلة 2026/27 وصلت — هلا مدريد!",
+    navHome: "الرئيسية",
+    navJerseys: "القمصان",
+    navStory: "قصتنا",
+    bag: "الحقيبة",
+    openBag: "افتح حقيبة التسوق",
+    heroEyebrow: "تشكيلة 2026 / 2027",
+    heroTitleTop: "ارتدِ",
+    heroTitleBottom: "الأبيض الملكي.",
+    heroDescription: "أكثر من مجرد قميص. إرثٌ نفخر بارتدائه.",
+    exploreCollection: "استكشف التشكيلة ←",
+    storyEyebrow: "موطن مشجعي مدريد",
+    storyTitle: "نادٍ واحد. شغف واحد.",
+    storyDescription: "احتفل بروح ريال مدريد مع أحدث تشكيلة من قمصان كرة القدم لموسم 2026/27.",
+    toniEdition: "إصدار توني كروس",
+    homeJersey: "القميص الأساسي 2026/27",
+    awayJersey: "القميص الاحتياطي 2026/27",
+    thirdJersey: "القميص الثالث 2026/27",
+    awayPlayerJersey: "القميص الاحتياطي — إصدار اللاعبين",
+    toniHomeAlt: "قميص ريال مدريد الأساسي لتوني كروس لموسم 2026/27",
+    toniAwayAlt: "قميص ريال مدريد الاحتياطي لتوني كروس لموسم 2026/27",
+    toniThirdAlt: "قميص ريال مدريد الثالث لتوني كروس لموسم 2026/27",
+    toniAwayEditionAlt: "قميص ريال مدريد الاحتياطي إصدار اللاعبين لتوني كروس لموسم 2026/27",
+    newSeason: "الموسم الجديد",
+    shopCollection: "تسوّق التشكيلة",
+    valverdeJerseys: "قمصان فالفيردي ←",
+    filterAll: "الكل",
+    filterHome: "أساسي",
+    filterAway: "احتياطي",
+    filterThird: "الثالث",
+    bannerEyebrow: "روح مدريدستا الأصيلة",
+    bannerTitleTop: "التاريخ",
+    bannerTitleBottom: "لا ينتهي أبداً.",
+    findJersey: "اعثر على قميصك ←",
+    disclaimer: "متجر مستقل للمشجعين. غير تابع لريال مدريد أو أديداس.",
+    copyright: "© 2026 متجر مدريدستا. جميع الحقوق محفوظة.",
+    yourBag: "حقيبة التسوق",
+    total: "الإجمالي",
+    checkout: "المتابعة إلى الدفع",
+    demoCheckout: "متجر تجريبي — لا تتم معالجة أي مدفوعات.",
+    closeBag: "إغلاق الحقيبة",
+    switchLanguage: "التبديل إلى الإنجليزية",
+    languageButton: "English",
+    selectSize: "اختر المقاس",
+    sizeLabel: "اختر المقاس لـ",
+    addToBag: "أضف إلى الحقيبة",
+    selectSizeAlert: "يرجى اختيار مقاس القميص أولاً!",
+    quantity: "الكمية",
+    remove: "إزالة",
+    emptyBagAlert: "حقيبة التسوق فارغة!",
+    checkoutAlert: "متجر تجريبي: اربط مزود دفع لتفعيل إتمام الشراء.",
+    categoryHome: "تشكيلة القميص الأساسي",
+    categoryAway: "تشكيلة القميص الاحتياطي",
+    categoryThird: "تشكيلة القميص الثالث",
+    missingImageAlt: "أضف صورة منتج معتمدة"
+  }
+};
+
+const localizedProductNames = {
+  en: {
+    1: "Toni Kroos Home Jersey 2026/27",
+    2: "Home Jersey 2026/27",
+    3: "Away Jersey 2026/27",
+    4: "Third Jersey 2026/27"
+  },
+  ar: {
+    1: "قميص توني كروس الأساسي 2026/27",
+    2: "القميص الأساسي 2026/27",
+    3: "القميص الاحتياطي 2026/27",
+    4: "القميص الثالث 2026/27"
+  }
+};
+
+let currentLanguage = "en";
+let currentCategory = "all";
+let cart = [];
+
+const productsContainer = document.getElementById("products");
+
+function translatePage() {
+  const language = translations[currentLanguage];
+
+  document.documentElement.lang = currentLanguage;
+  document.documentElement.dir = currentLanguage === "ar" ? "rtl" : "ltr";
+
+  document.querySelectorAll("[data-i18n]").forEach(element => {
+    element.textContent = language[element.dataset.i18n];
+  });
+
+  document.querySelectorAll("[data-i18n-alt]").forEach(image => {
+    image.alt = language[image.dataset.i18nAlt];
+  });
+
+  document.querySelectorAll("[data-i18n-aria]").forEach(element => {
+    element.setAttribute("aria-label", language[element.dataset.i18nAria]);
+  });
+
+  document.getElementById("languageButton").textContent = language.languageButton;
+  document.getElementById("languageButton").setAttribute("aria-label", language.switchLanguage);
+  document.getElementById("closeCart").setAttribute("aria-label", language.closeBag);
+  document.getElementById("menuButton").setAttribute(
+    "aria-label",
+    currentLanguage === "ar" ? "فتح القائمة" : "Open menu"
+  );
+}
+
+function getProductName(product) {
+  return localizedProductNames[currentLanguage][product.id];
+}
+
+function displayProducts(category = currentCategory) {
+  currentCategory = category;
+  productsContainer.innerHTML = "";
+
+  const filtered = category === "all"
+    ? products
+    : products.filter(p => p.category === category);
+
+  filtered.forEach(product => {
+    const card = document.createElement("article");
+    card.className = "product-card";
+
+    const image = document.createElement("div");
+    image.className = "product-image";
+
+    const img = document.createElement("img");
+    img.src = product.image;
+    img.alt = currentLanguage === "ar"
+      ? `ريال مدريد ${getProductName(product)}`
+      : `Real Madrid ${getProductName(product)}`;
+    img.loading = "lazy";
+
+    img.onerror = () => {
+      img.alt = translations[currentLanguage].missingImageAlt;
+      img.style.display = "none";
+      image.style.background = "#e8e8e8";
+    };
+
+    image.appendChild(img);
+
+    const info = document.createElement("div");
+    info.className = "product-info";
+
+    const label = document.createElement("p");
+    label.className = "product-category";
+    const categoryKey = `category${product.category[0].toUpperCase()}${product.category.slice(1)}`;
+    label.textContent = translations[currentLanguage][categoryKey];
+
+    const name = document.createElement("h3");
+    name.textContent = getProductName(product);
+
+    const price = document.createElement("p");
+    price.className = "product-price";
+    price.textContent = `€${product.price.toFixed(2)}`;
+
+    const size = document.createElement("select");
+    size.setAttribute("aria-label", `${translations[currentLanguage].sizeLabel} ${getProductName(product)}`);
+
+    [translations[currentLanguage].selectSize, "S", "M", "L", "XL", "XXL"].forEach(value => {
+      const option = document.createElement("option");
+      option.value = value;
+      option.textContent = value;
+      size.appendChild(option);
+    });
+
+    const button = document.createElement("button");
+    button.className = "add-button";
+    button.textContent = translations[currentLanguage].addToBag;
+
+    button.addEventListener("click", () => {
+      if (size.value === translations[currentLanguage].selectSize) {
+        alert(translations[currentLanguage].selectSizeAlert);
+        return;
+      }
+
+      addToCart(product, size.value);
+    });
+
+    info.append(label, name, price, size, button);
+    card.append(image, info);
+    productsContainer.appendChild(card);
+  });
+}
+
+function addToCart(product, size) {
+  const existing = cart.find(
+    item => item.id === product.id && item.size === size
+  );
+
+  if (existing) {
+    existing.quantity++;
+  } else {
+    cart.push({
+      ...product,
+      size,
+      quantity: 1
+    });
+  }
+
+  updateCart();
+}
+
+function updateCart() {
+  const cartItems = document.getElementById("cartItems");
+  const cartCount = document.getElementById("cartCount");
+  const cartTotal = document.getElementById("cartTotal");
+
+  cartItems.innerHTML = "";
+
+  let total = 0;
+  let count = 0;
+
+  cart.forEach((item, index) => {
+    total += item.price * item.quantity;
+    count += item.quantity;
+
+    const row = document.createElement("div");
+    row.className = "cart-item";
+
+    const details = document.createElement("div");
+
+    const title = document.createElement("strong");
+    title.textContent = getProductName(item);
+
+    const description = document.createElement("p");
+    description.textContent = currentLanguage === "ar"
+      ? `المقاس: ${item.size} | ${translations.ar.quantity}: ${item.quantity}`
+      : `Size: ${item.size} | ${translations.en.quantity}: ${item.quantity}`;
+
+    const amount = document.createElement("p");
+    amount.textContent =
+      `€${(item.price * item.quantity).toFixed(2)}`;
+
+    details.append(title, description, amount);
+
+    const remove = document.createElement("button");
+    remove.textContent = translations[currentLanguage].remove;
+    remove.addEventListener("click", () => {
+      cart.splice(index, 1);
+      updateCart();
+    });
+
+    row.append(details, remove);
+    cartItems.appendChild(row);
+  });
+
+  cartCount.textContent = count;
+  cartTotal.textContent = `€${total.toFixed(2)}`;
+}
+
+// Product filters
+document.querySelectorAll(".filter").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelector(".filter.active")
+      ?.classList.remove("active");
+
+    button.classList.add("active");
+    displayProducts(button.dataset.filter);
+  });
+});
+
+document.getElementById("languageButton").addEventListener("click", () => {
+  currentLanguage = currentLanguage === "en" ? "ar" : "en";
+  translatePage();
+  displayProducts(currentCategory);
+  updateCart();
+});
+
+// Cart controls
+const overlay = document.getElementById("cartOverlay");
+
+document.getElementById("cartButton").addEventListener("click", () => {
+  overlay.classList.add("open");
+});
+
+document.getElementById("closeCart").addEventListener("click", () => {
+  overlay.classList.remove("open");
+});
+
+overlay.addEventListener("click", event => {
+  if (event.target === overlay) {
+    overlay.classList.remove("open");
+  }
+});
+
+// Mobile navigation
+document.getElementById("menuButton").addEventListener("click", () => {
+  document.getElementById("navigation").classList.toggle("show");
+});
+
+document.querySelectorAll("#navigation a").forEach(link => {
+  link.addEventListener("click", () => {
+    document.getElementById("navigation").classList.remove("show");
+  });
+});
+
+// Demo checkout
+document.getElementById("checkoutButton").addEventListener("click", () => {
+  if (cart.length === 0) {
+    alert(translations[currentLanguage].emptyBagAlert);
+    return;
+  }
+
+  alert(translations[currentLanguage].checkoutAlert);
+});
+
+// Initial display
+translatePage();
+displayProducts();
+updateCart();

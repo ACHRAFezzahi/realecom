@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="pageTitle">Madridista Store | Real Madrid Jerseys</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="announcement">
+    <span data-i18n="announcement">THE 2026/27 COLLECTION IS HERE — HALA MADRID!</span>
+  </div>
+
+  <header>
+    <a href="#" class="logo">MADRIDISTA<span>.</span></a>
+
+    <nav id="navigation">
+      <a href="#home" data-i18n="navHome">Home</a>
+      <a href="#collection" data-i18n="navJerseys">Jerseys</a>
+      <a href="#about" data-i18n="navStory">Our Story</a>
+    </nav>
+
+    <button class="cart-button" id="cartButton" data-i18n-aria="openBag">
+      <span data-i18n="bag">BAG</span> (<span id="cartCount">0</span>)
+    </button>
+
+    <button class="language-button" id="languageButton" type="button" aria-label="Switch to Arabic">العربية</button>
+    <button class="menu-button" id="menuButton" aria-label="Open menu">☰</button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-image"></div>
+      <div class="hero-content">
+        <p class="eyebrow" data-i18n="heroEyebrow">2026 / 2027 COLLECTION</p>
+        <h1><span data-i18n="heroTitleTop">WEAR THE</span><br><span data-i18n="heroTitleBottom">ROYAL WHITE.</span></h1>
+        <p data-i18n="heroDescription">More than a jersey. A legacy worn with pride.</p>
+        <a href="#collection" class="primary-button">
+          <span data-i18n="exploreCollection">EXPLORE COLLECTION →</span>
+        </a>
+      </div>
+      <span class="hero-number">01 / 03</span>
+    </section>
+
+    <section class="intro" id="about">
+      <div class="intro-copy">
+        <p class="eyebrow" data-i18n="storyEyebrow">THE HOME OF MADRIDISTAS</p>
+        <h2 data-i18n="storyTitle">ONE CLUB. ONE PASSION.</h2>
+        <p data-i18n="storyDescription">
+          Celebrate the spirit of Real Madrid with the latest
+          2026/27 football jersey collection.
+        </p>
+      </div>
+      <article class="story-product">
+        <div class="story-product-image">
+          <img src="toni1.webp" alt="Toni Kroos Real Madrid 2026/27 home jersey" data-i18n-alt="toniHomeAlt">
+        </div>
+        <div class="story-product-info">
+          <p class="eyebrow" data-i18n="toniEdition">TONI KROOS EDITION</p>
+          <h3 data-i18n="homeJersey">HOME JERSEY 2026/27</h3>
+          <p class="story-product-price">€100.00</p>
+        </div>
+      </article>
+      <article class="story-product">
+        <div class="story-product-image">
+          <img src="toni2.webp" alt="Toni Kroos Real Madrid 2026/27 away jersey" data-i18n-alt="toniAwayAlt">
+        </div>
+        <div class="story-product-info">
+          <p class="eyebrow" data-i18n="toniEdition">TONI KROOS EDITION</p>
+          <h3 data-i18n="awayJersey">AWAY JERSEY 2026/27</h3>
+          <p class="story-product-price">€100.00</p>
+        </div>
+      </article>
+      <article class="story-product">
+        <div class="story-product-image">
+          <img src="toni3.webp" alt="Toni Kroos Real Madrid 2026/27 third jersey" data-i18n-alt="toniThirdAlt">
+        </div>
+        <div class="story-product-info">
+          <p class="eyebrow" data-i18n="toniEdition">TONI KROOS EDITION</p>
+          <h3 data-i18n="thirdJersey">THIRD JERSEY 2026/27</h3>
+          <p class="story-product-price">€100.00</p>
+        </div>
+      </article>
+      <article class="story-product">
+        <div class="story-product-image">
+          <img src="toni4.webp" alt="Toni Kroos Real Madrid 2026/27 away player edition jersey" data-i18n-alt="toniAwayEditionAlt">
+        </div>
+        <div class="story-product-info">
+          <p class="eyebrow" data-i18n="toniEdition">TONI KROOS EDITION</p>
+          <h3 data-i18n="awayPlayerJersey">AWAY JERSEY — PLAYER EDITION</h3>
+          <p class="story-product-price">€100.00</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="collection" id="collection">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow" data-i18n="newSeason">THE NEW SEASON</p>
+          <h2 data-i18n="shopCollection">SHOP THE COLLECTION</h2>
+        </div>
+        <div class="collection-links">
+          <a
+            class="player-jersey-link"
+            href="https://shop.realmadrid.com/en/collections/players-valverde"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span data-i18n="valverdeJerseys">VALVERDE JERSEYS →</span>
+          </a>
+          <span>2026 / 2027</span>
+        </div>
+      </div>
+
+      <div class="filters">
+        <button class="filter active" data-filter="all" data-i18n="filterAll">ALL</button>
+        <button class="filter" data-filter="home" data-i18n="filterHome">HOME</button>
+        <button class="filter" data-filter="away" data-i18n="filterAway">AWAY</button>
+        <button class="filter" data-filter="third" data-i18n="filterThird">THIRD</button>
+      </div>
+
+      <div class="products" id="products"></div>
+    </section>
+
+    <section class="banner">
+      <div>
+        <p class="eyebrow" data-i18n="bannerEyebrow">PURE MADRIDISTA SPIRIT</p>
+        <h2><span data-i18n="bannerTitleTop">HISTORY IS</span><br><span data-i18n="bannerTitleBottom">NEVER FINISHED.</span></h2>
+        <a href="#collection" class="primary-button">
+          <span data-i18n="findJersey">FIND YOUR JERSEY →</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a href="#" class="logo">MADRIDISTA<span>.</span></a>
+    <p data-i18n="disclaimer">Independent fan-store concept. Not affiliated with Real Madrid CF or adidas.</p>
+    <p data-i18n="copyright">© 2026 Madridista Store. All rights reserved.</p>
+  </footer>
+
+  <div class="cart-overlay" id="cartOverlay">
+    <div class="cart-panel">
+      <div class="cart-header">
+        <h2 data-i18n="yourBag">YOUR BAG</h2>
+        <button id="closeCart" aria-label="Close bag">✕</button>
+      </div>
+      <div id="cartItems"></div>
+      <div class="cart-total">
+        <span data-i18n="total">Total</span>
+        <strong id="cartTotal">€0.00</strong>
+      </div>
+      <button class="checkout-button" id="checkoutButton">
+        <span data-i18n="checkout">CONTINUE TO CHECKOUT</span>
+      </button>
+      <p class="cart-note" data-i18n="demoCheckout">Demo checkout — no payment is processed.</p>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
