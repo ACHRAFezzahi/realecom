@@ -407,6 +407,24 @@ nav a:hover {
   transition: .4s;
 }
 
+.product-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 1;
+  padding: 8px 10px;
+  background: var(--navy);
+  color: white;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+[dir="rtl"] .product-badge {
+  right: 14px;
+  left: auto;
+}
+
 .product-card:hover img {
   transform: scale(1.04);
 }
@@ -423,8 +441,16 @@ nav a:hover {
 }
 
 .product-info h3 {
-  font-size: 15px;
+  font-size: 12px;
+  line-height: 1.4;
   margin: 10px 0;
+}
+
+.product-description {
+  color: #777;
+  font-size: 11px;
+  line-height: 1.5;
+  margin: -4px 0 10px;
 }
 
 .product-price {

@@ -2,38 +2,68 @@
 const products = [
   {
     id: 1,
-    name: "Toni Kroos Home Jersey 2026/27",
+    name: "Maillot Domicile Authentique 26/27 Blanc Homme",
     category: "home",
     price: 100,
     image: "toni1.webp"
   },
   {
     id: 2,
-    name: "Home Jersey 2026/27",
-    category: "home",
+    name: "Maillot Extérieur Authentic Homme Vert 26/27 - Manches Courtes",
+    category: "away",
     price: 100,
     image: "toni2.webp"
   },
   {
     id: 3,
-    name: "Away Jersey 2026/27",
+    name: "Maillot Extérieur Authentic Homme Vert 26/27 - Manches Longues",
     category: "away",
+    price: 100,
+    image: "toni5.jpg",
+    descriptionKey: "longSleeveDescription",
+    badge: "MANCHES LONGUES"
+  },
+  {
+    id: 4,
+    name: "Maillot Third Authentic Homme Rose 26/27",
+    category: "third",
     price: 100,
     image: "toni3.webp"
   },
   {
-    id: 4,
-    name: "Third Jersey 2026/27",
+    id: 5,
+    name: "Maillot Third Authentic Homme Noir 26/27 - Manches Longues",
     category: "third",
     price: 100,
-    image: "toni4.webp"
+    image: "toni 7.webp"
   },
   {
-    id: 5,
-    name: "Toni Kroos Away Long Sleeve Jersey 2026/27",
+    id: 6,
+    name: "Maillot Extérieur Authentic Homme Bleu 26/27",
     category: "away",
     price: 100,
-    image: "toni5.jpg"
+    image: "toni8.webp"
+  },
+  {
+    id: 7,
+    name: "Maillot Domicile Authentique 26/27 Blanc Homme - Manches Longues",
+    category: "home",
+    price: 100,
+    image: "toni9.webp"
+  },
+  {
+    id: 8,
+    name: "Maillot Third Authentic Homme Vert et Rose 26/27",
+    category: "third",
+    price: 100,
+    image: "toni10.webp"
+  },
+  {
+    id: 9,
+    name: "Maillot Domicile Authentique Homme Blanc 26/27",
+    category: "home",
+    price: 100,
+    image: "toni11.webp"
   }
 ];
 
@@ -103,6 +133,7 @@ const translations = {
     categoryHome: "HOME COLLECTION",
     categoryAway: "AWAY COLLECTION",
     categoryThird: "THIRD COLLECTION",
+    longSleeveDescription: "Same green color, long sleeve version.",
     missingImageAlt: "Add an authorized product photograph"
   },
   ar: {
@@ -170,6 +201,7 @@ const translations = {
     categoryHome: "تشكيلة القميص الأساسي",
     categoryAway: "تشكيلة القميص الاحتياطي",
     categoryThird: "تشكيلة القميص الثالث",
+    longSleeveDescription: "باللون الأخضر نفسه، بنسخة طويلة الأكمام.",
     missingImageAlt: "أضف صورة منتج معتمدة"
   }
 };
@@ -178,18 +210,26 @@ const personalizationFee = 15;
 
 const localizedProductNames = {
   en: {
-    1: "Toni Kroos Home Jersey 2026/27",
-    2: "Home Jersey 2026/27",
-    3: "Away Jersey 2026/27",
-    4: "Third Jersey 2026/27",
-    5: "Toni Kroos Away Long Sleeve Jersey 2026/27"
+    1: "Maillot Domicile Authentique 26/27 Blanc Homme",
+    2: "Maillot Extérieur Authentic Homme Vert 26/27 - Manches Courtes",
+    3: "Maillot Extérieur Authentic Homme Vert 26/27 - Manches Longues",
+    4: "Maillot Third Authentic Homme Rose 26/27",
+    5: "Maillot Third Authentic Homme Noir 26/27 - Manches Longues",
+    6: "Maillot Extérieur Authentic Homme Bleu 26/27",
+    7: "Maillot Domicile Authentique 26/27 Blanc Homme - Manches Longues",
+    8: "Maillot Third Authentic Homme Vert et Rose 26/27",
+    9: "Maillot Domicile Authentique Homme Blanc 26/27"
   },
   ar: {
-    1: "قميص توني كروس الأساسي 2026/27",
-    2: "القميص الأساسي 2026/27",
-    3: "القميص الاحتياطي 2026/27",
-    4: "القميص الثالث 2026/27",
-    5: "قميص توني كروس الاحتياطي طويل الأكمام 2026/27"
+    1: "قميص ريال مدريد الأساسي الأبيض للرجال 26/27",
+    2: "قميص ريال مدريد الاحتياطي الأخضر للرجال 26/27 - بأكمام قصيرة",
+    3: "قميص ريال مدريد الاحتياطي الأخضر للرجال 26/27 - بأكمام طويلة",
+    4: "قميص ريال مدريد الثالث الوردي للرجال 26/27",
+    5: "قميص ريال مدريد الثالث الأسود للرجال 26/27 - بأكمام طويلة",
+    6: "قميص ريال مدريد الاحتياطي الأزرق للرجال 26/27",
+    7: "قميص ريال مدريد الأساسي الأبيض للرجال 26/27 - بأكمام طويلة",
+    8: "قميص ريال مدريد الثالث الأخضر والوردي للرجال 26/27",
+    9: "قميص ريال مدريد الأساسي الأبيض للرجال 26/27"
   }
 };
 
@@ -260,6 +300,13 @@ function displayProducts(category = currentCategory) {
 
     image.appendChild(img);
 
+    if (product.badge) {
+      const badge = document.createElement("span");
+      badge.className = "product-badge";
+      badge.textContent = product.badge;
+      image.appendChild(badge);
+    }
+
     const info = document.createElement("div");
     info.className = "product-info";
 
@@ -270,6 +317,13 @@ function displayProducts(category = currentCategory) {
 
     const name = document.createElement("h3");
     name.textContent = getProductName(product);
+
+    let description = null;
+    if (product.descriptionKey) {
+      description = document.createElement("p");
+      description.className = "product-description";
+      description.textContent = translations[currentLanguage][product.descriptionKey];
+    }
 
     const price = document.createElement("p");
     price.className = "product-price";
@@ -382,7 +436,11 @@ function displayProducts(category = currentCategory) {
       addToCart(product, size.value, customization);
     });
 
-    info.append(label, name, price, customizeLabel, customizationFields, size, button);
+    info.append(label, name);
+    if (description) {
+      info.appendChild(description);
+    }
+    info.append(price, customizeLabel, customizationFields, size, button);
     card.append(image, info);
     productsContainer.appendChild(card);
   });
