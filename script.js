@@ -4,21 +4,21 @@ const products = [
     id: 1,
     name: "Maillot Domicile Authentique 26/27 Blanc Homme",
     category: "home",
-    price: 100,
+    price: 105,
     image: "toni1.webp"
   },
   {
     id: 2,
     name: "Maillot Extérieur Authentic Homme Vert 26/27 - Manches Courtes",
     category: "away",
-    price: 100,
+    price: 105,
     image: "toni2.webp"
   },
   {
     id: 3,
     name: "Maillot Extérieur Authentic Homme Vert 26/27 - Manches Longues",
     category: "away",
-    price: 100,
+    price: 105,
     image: "toni5.jpg",
     descriptionKey: "longSleeveDescription",
     badge: "MANCHES LONGUES"
@@ -27,42 +27,42 @@ const products = [
     id: 4,
     name: "Maillot Third Authentic Homme Rose 26/27",
     category: "third",
-    price: 100,
+    price: 105,
     image: "toni3.webp"
   },
   {
     id: 5,
     name: "Maillot Third Authentic Homme Noir 26/27 - Manches Longues",
     category: "third",
-    price: 100,
+    price: 105,
     image: "toni 7.webp"
   },
   {
     id: 6,
     name: "Maillot Extérieur Authentic Homme Bleu 26/27",
     category: "away",
-    price: 100,
+    price: 105,
     image: "toni8.webp"
   },
   {
     id: 7,
     name: "Maillot Domicile Authentique 26/27 Blanc Homme - Manches Longues",
     category: "home",
-    price: 100,
+    price: 105,
     image: "toni9.webp"
   },
   {
     id: 8,
     name: "Maillot Third Authentic Homme Vert et Rose 26/27",
     category: "third",
-    price: 100,
+    price: 105,
     image: "toni10.webp"
   },
   {
     id: 9,
     name: "Maillot Domicile Authentique Homme Blanc 26/27",
     category: "home",
-    price: 100,
+    price: 105,
     image: "toni11.webp"
   }
 ];
@@ -84,6 +84,9 @@ const translations = {
     storyEyebrow: "THE HOME OF MADRIDISTAS",
     storyTitle: "ONE CLUB. ONE PASSION.",
     storyDescription: "Celebrate the spirit of Real Madrid with the latest 2026/27 football jersey collection.",
+    storyShopCollection: "Shop Collection",
+    whyShopWithUs: "WHY SHOP WITH US?",
+    storyBenefits: "Wear your passion with pride. Premium quality, perfect fit. FREE DELIVERY ALL OVER MOROCCO - Cash on Delivery",
     toniEdition: "TONI KROOS EDITION",
     homeJersey: "HOME JERSEY 2026/27",
     awayJersey: "AWAY JERSEY 2026/27",
@@ -152,6 +155,9 @@ const translations = {
     storyEyebrow: "موطن مشجعي مدريد",
     storyTitle: "نادٍ واحد. شغف واحد.",
     storyDescription: "احتفل بروح ريال مدريد مع أحدث تشكيلة من قمصان كرة القدم لموسم 2026/27.",
+    storyShopCollection: "تسوّق التشكيلة",
+    whyShopWithUs: "لماذا تتسوق معنا؟",
+    storyBenefits: "ارتدِ شغفك بفخر. جودة ممتازة ومقاس مثالي. توصيل مجاني إلى جميع أنحاء المغرب - الدفع عند الاستلام",
     toniEdition: "إصدار توني كروس",
     homeJersey: "القميص الأساسي 2026/27",
     awayJersey: "القميص الاحتياطي 2026/27",
